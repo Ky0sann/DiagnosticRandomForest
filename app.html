@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Assistant Diagnostic IA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>🧠 Assistant Diagnostic Médical</h1>
+
+    <!-- Zone de saisie des symptômes -->
+    <div class="section">
+      <label for="symptomsInput">Entrez les symptômes (séparés par des virgules) :</label>
+      <input type="text" id="symptomsInput" placeholder="ex: cough, headache, high_fever">
+      <button onclick="sendSymptoms()">Diagnostiquer</button>
+    </div>
+
+    <!-- Résultats du diagnostic -->
+    <div id="results" class="section">
+      <!-- Les résultats s'afficheront ici -->
+    </div>
+
+    <!-- Section feedback médecin -->
+<div id="doctorFeedback" class="section" style="display: none;">
+    <h2>🩺 Validation du médecin</h2>
+    <p>Êtes-vous d'accord avec ce diagnostic ?</p>
+    <button onclick="sendDoctorFeedback(true)">✅ Oui</button>
+    <button onclick="toggleCorrectionInput()">❌ Non</button>
+  
+    <div id="correctionInput" style="display: none; margin-top: 15px;">
+      <label for="correctDiagnosis">Diagnostic correct :</label>
+      <input type="text" id="correctDiagnosis" placeholder="ex: Typhoid, Migraine">
+      <button onclick="sendDoctorFeedback(false)">Envoyer la correction</button>
+    </div>
+  </div>
+  
+    <!-- Importance des symptômes -->
+    <div class="section">
+      <h2>📈 Importance des symptômes</h2>
+      <div>
+        <button onclick="loadPlot('top')">Top</button>
+        <button onclick="loadPlot('full')">Full</button>
+        <button onclick="loadPlot('filtered')">Filtered</button>
+      </div>
+      <div id="plotSection" style="margin-top: 20px;">
+        <img id="plotImage" style="max-width: 100%; display: none;" />
+        <div style="margin-top: 15px;">
+          <a id="downloadBtn" href="#" download="graphique_importance.png" style="display: none;">
+            <button>Télécharger le graphique</button>
+          </a>
+        </div>
+      </div>      
+    </div>
+
+    <!-- Importance des maladies -->
+    <div class="section">
+    <h2>📉 Importance des maladies</h2>
+    <div>
+    <button onclick="loadDiseasePlot('top')">Top</button>
+    <button onclick="loadDiseasePlot('full')">Full</button>
+    <button onclick="loadDiseasePlot('filtered')">Filtered</button>
+    </div>
+    <div id="diseasePlotSection" style="margin-top: 20px;">
+      <img id="diseasePlotImage" style="max-width: 100%; display: none;" />
+      <div style="margin-top: 15px;">
+        <a id="diseaseDownloadBtn" href="#" download="graphique_maladies.png" style="display: none;">
+          <button>Télécharger le graphique</button>
+        </a>
+      </div>
+    </div>      
+  </div>
+
+    <!-- Liste des symptômes et maladies -->
+<div class="section">
+  <h2>📚 Symptômes et maladies supportés</h2>
+  <button onclick="loadSupportedInfo()">Afficher</button>
+  <div id="supportedInfo" style="margin-top: 20px; display: none;">
+    <h3>✅ Symptômes valides :</h3>
+    <ul id="symptomList"></ul>
+    <h3>🧾 Maladies reconnues :</h3>
+    <ul id="diseaseList"></ul>
+  </div>
+</div>
+
+  </div>
+  
+  <!-- Script principal -->
+  <script src="app.js"></script>
+  <script>
+    window.onload = () => {
+      checkBackendStatus();
+    };
+  </script>
+</body>
+</html>
